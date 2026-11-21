@@ -65,7 +65,7 @@ mod ffi {
         pub name: String,
     }
 
-    #[derive(Clone, Copy, Eq, PartialEq)]
+    #[derive(Debug, Clone, Copy, Eq, PartialEq)]
     pub enum CbFsError {
         InvalidEntry,
         EntryNotFound,
@@ -615,5 +615,31 @@ impl CbFs {
         let id = SectorHandle(id);
         self.fs.set_entry_time(id, chrono::Utc::now().into())?;
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod test {
+    use super::*;
+
+    #[test]
+    fn test_enum_string_conversion() {
+        const ENUM_LIST: &[ffi::CbFsError] = &[
+            ffi::CbFsError::InvalidEntry,
+            ffi::CbFsError::EntryNotFound,
+            ffi::CbFsError::EntryNotDirectory,
+            ffi::CbFsError::EntryNotFile,
+            ffi::CbFsError::DuplicateName,
+            ffi::CbFsError::InvalidDateTime,
+            ffi::CbFsError::InvalidName,
+            ffi::CbFsError::InvalidConfig,
+            ffi::CbFsError::NoSpace,
+            ffi::CbFsError::NullProvided,
+            ffi::CbFsError::ContainerError,
+        ];
+
+        for e in ENUM_LIST {
+            assert_eq!(cbfs_error_from_str(&e.to_string()), *e);
+        }
     }
 }
