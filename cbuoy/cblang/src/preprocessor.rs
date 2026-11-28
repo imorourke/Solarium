@@ -46,6 +46,7 @@ pub static DEFAULT_FILES: &[(&str, &str)] = &[
     os_file!("kernel/kmalloc.cb"),
     os_file!("kernel/klink.cb"),
     os_file!("kernel/kmalloc_dbg.cb"),
+    os_file!("kernel/kpipe.cb"),
     os_file!("kernel/kpram.cb"),
     os_file!("kernel/krtc.cb"),
     os_file!("kernel/kserialio.cb"),
