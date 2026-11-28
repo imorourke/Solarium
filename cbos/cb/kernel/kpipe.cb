@@ -11,6 +11,13 @@ struct k_pipe_io {
     state: *u8;
 }
 
+fn k_pipe_put_str_default(pipe: *k_pipe_io, c: *u8) i32 {
+    while (*c != 0) {
+        pipe->put_data_f(pipe, *c);
+    }
+    return 0;
+}
+
 fn k_pipe_serial_avail(pipe: *k_pipe_io) i32 {
     return (pipe->state : *k_serial_control_t)->input_size;
 }
