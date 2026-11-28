@@ -7,6 +7,7 @@ struct k_pipe_io {
     data_avail_f: fn (*k_pipe_io) i32;
     get_data_f: fn (*k_pipe_io) i32;
     put_data_f: fn (*k_pipe_io, u8) i32;
+    put_str_f: fn (*k_pipe_io, *u8) i32;
     state: *u8;
 }
 
@@ -23,11 +24,17 @@ fn k_pipe_serial_put(pipe: *k_pipe_io, data: u8) i32 {
     return 0;
 }
 
+fn k_pipe_serial_put_str(pipe: *k_pipe_io, str: *u8) i32 {
+    k_io_print_intf(&((pipe->state : *k_serial_control_t)->output_data), str);
+    return 0;
+}
+
 fn k_pipe_serial_dev(dev: *k_serial_control_t) k_pipe_io {
     def temp: k_pipe_io;
     temp.data_avail_f = k_pipe_serial_avail;
     temp.get_data_f = k_pipe_serial_put;
     temp.put_data_f = k_pipe_serial_put;
+    temp.put_str_f = k_pipe_serial_put_str;
     temp.state = dev;
     return temp;
 }
