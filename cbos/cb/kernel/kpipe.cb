@@ -56,17 +56,17 @@ struct k_pipe_memory_io_t {
 }
 
 fn k_pipe_memory_avail(pipe: *k_pipe_io) i32 {
-    def ptr: *k_pipe_memory_io_t = pipe->data;
-    def next_idx = (ptr->write_idx + 1) % K_PIPE_MEM_BUFFER_SIZE;
+    def ptr: *k_pipe_memory_io_t = pipe->state;
+    def next_idx: i32 = (ptr->write_idx + 1) % K_PIPE_MEM_BUFFER_SIZE;
+    return -1;
 }
 
 fn k_pipe_memory_get(pipe: *k_pipe_io) i32 {
-    return (pipe->state : *k_serial_control_t)->input_data;
+    return -1;
 }
 
 fn k_pipe_memory_put(pipe: *k_pipe_io, data: u8) i32 {
-    (pipe->state : *k_serial_control_t)->output_data = data;
-    return 0;
+    return -1;
 }
 
 fn k_pipe_memory_put_str(pipe: *k_pipe_io, str: *u8) i32 {
