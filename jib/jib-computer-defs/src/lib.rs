@@ -1,3 +1,5 @@
+#![no_std]
+
 //! Provides definitions for common location used in jib computers
 
 /// The starting location for typical programs

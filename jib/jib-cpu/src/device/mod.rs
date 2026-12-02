@@ -8,7 +8,9 @@ mod serial_io;
 
 pub use block_device::BlockDevice;
 pub use irq_clock::InterruptClockDevice;
+#[cfg(feature = "rtcdev")]
 pub use rtc_clock::RtcClockDevice;
+#[cfg(feature = "rtcdev")]
 pub use rtc_timer::RtcTimerDevice;
 pub use serial_io::SerialInputOutputDevice;
 
