@@ -103,9 +103,7 @@ mod file {
                     self.file
                         .seek(std::io::SeekFrom::Start(offset as u64))
                         .unwrap();
-                    self.file
-                        .read_exact(&mut self.temp_data.as_mut_slice())
-                        .unwrap();
+                    self.file.read_exact(self.temp_data.as_mut_slice()).unwrap();
                 }
             }
         }
