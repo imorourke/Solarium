@@ -73,8 +73,8 @@ struct ModifyOptions {
 
 #[derive(Debug, Parser)]
 struct ConvertToRaw {
-    #[arg(help = "input image")]
-    file: PathBuf,
+    #[arg(help = "input cbfs image")]
+    cbfs_file: PathBuf,
     #[arg(help = "output raw file")]
     output_file: PathBuf,
 }
@@ -182,14 +182,14 @@ fn main() {
             save_container(&header, &fs, &opt.output_file).expect("unable to write fs to a file");
         }
         CommandOptions::ToRaw(opt) => {
-            let mut image_file = File::open(&opt.file).expect("unable to open image file");
+            let mut image_file = File::open(&opt.cbfs_file).expect("unable to open image file");
             let (_, fs) = read_container(&mut image_file).expect("unable to read cbfs image");
 
             let mut f = OpenOptions::new()
                 .create(true)
                 .write(true)
                 .truncate(true)
-                .open(&opt.file)
+                .open(&opt.output_file)
                 .expect("unable to open fs file");
             fs.write_bytes(&mut f).expect("unable to write filesystem");
         }
