@@ -11,6 +11,9 @@ Give the [demo](https://imorourke.github.io/Solarium/) a try, or check out the [
 Several libraries are provided:
 * `jib/jib-cpu` implements the processor and ISA itself in a simple virtual machine
 * `jib/jib-asm` implements a basic assembler
+* `jib/jib-computer` implements a standard Jib computer interface with common I/O values
+* `jib/jib-computer-defs` provides common computer definitions
+* `jib/cbos-image` provides a standard prebuild OS image
 * `cbuoy` implements the high-level language
 * `cbfs/cbfs-lib` implements a FAT-style filesystem
 
@@ -20,7 +23,7 @@ Programs included are listed below:
 * `visual-jib` provides a visual test-bench to compile and run programs
 * `jib-term` provides a terminal-based emulation running `CB/OS`
 * `cbc` provides a front-end to the cbuoy compiler
-* `cbfs` provides a FUSE driver for the cbfs filesystem
-* `cbfs-utils` provides helpers to modify CBFS file system images
+* `cbfs` provides a FUSE driver for the cbfs filesystem (`cbfs/cbfs-fuse`)
+* `cbfs-util` provides helpers to modify CBFS file system images (`cbfs/cbfs-util`)
 
 <img src="doc/images/visual-jib.png" alt="VisualJib Program" width="700"/>
