@@ -1,5 +1,3 @@
-mod pram;
-
 use cbfs_lib::{FileSystem, FileSystemError};
 use circ_buff::CircularBuffer;
 use core::{cell::RefCell, fmt::Display};
@@ -16,7 +14,7 @@ use jib_cpu::{
 };
 use std::{rc::Rc, vec::Vec};
 
-pub use crate::pram::ComputerPram;
+pub use jib_computer_defs::ComputerPram;
 
 #[derive(Debug, Clone, Eq, PartialEq)]
 pub struct JibCode {

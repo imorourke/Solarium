@@ -2,6 +2,10 @@
 
 //! Provides definitions for common location used in jib computers
 
+mod param;
+
+pub use param::ComputerPram;
+
 /// The starting location for typical programs
 pub const START_ADDR: u32 = 0x2000;
 
