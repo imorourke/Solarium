@@ -34,7 +34,7 @@ cfg_select! {
                 }
             };
 
-            let start_size = (900.0, 650.0);
+            let start_size = (900.0, 680.0);
 
             let native_options = eframe::NativeOptions {
                 viewport: ViewportBuilder::default()
