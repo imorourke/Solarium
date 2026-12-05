@@ -1,6 +1,7 @@
 use cbfs_lib::{FileSystem, FileSystemError};
 use circ_buff::CircularBuffer;
 use core::{cell::RefCell, fmt::Display};
+use jib_computer_defs::INIT_RO_LEN;
 #[cfg(not(target_arch = "wasm32"))]
 use jib_cpu::device::RtcTimerDevice;
 use jib_cpu::{
@@ -155,8 +156,6 @@ impl JibComputer {
     }
 
     pub fn reset(&mut self, input_code: Option<&JibCode>) -> Result<(), ComputerError> {
-        const INIT_RO_LEN: u32 = Processor::BASE_HW_INT_ADDR;
-
         self.cpu = Processor::default();
         self.dev_serial_io.borrow_mut().reset();
 
