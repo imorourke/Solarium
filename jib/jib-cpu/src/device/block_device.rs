@@ -174,6 +174,22 @@ impl BlockDevice {
         }
     }
 
+    pub fn from_slice(data: &[u8]) -> Self {
+        Self {
+            data: Box::new(MemoryBacking {
+                data: data.to_vec(),
+                offset: 0,
+                length: 0,
+            }),
+            current_offset: 0,
+            target_offset: 0,
+            parked: true,
+            memory_size: 0,
+            write_enabled: false,
+            read_only_set: false,
+        }
+    }
+
     #[cfg(feature = "std")]
     pub fn new_file(file: &std::path::Path) -> Result<Self, String> {
         use crate::device::block_device::file::FileBacking;
