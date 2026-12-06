@@ -2,9 +2,9 @@
 
 //! Provides definitions for common location used in jib computers
 
-mod param;
+mod pram;
 
-pub use param::ComputerPram;
+pub use pram::ComputerPram;
 
 /// The initial read-only data length from address 0
 pub const INIT_RO_LEN: u32 = jib_cpu::cpu::Processor::BASE_HW_INT_ADDR;

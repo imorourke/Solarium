@@ -699,6 +699,8 @@ impl eframe::App for VisualJib {
                             .response;
 
                         if serial_txt.lost_focus() && ui.input(|x| x.key_pressed(RETURN_KEY)) {
+                            self.log_serial =
+                                format!("{}{}\n", self.log_serial, self.text_serial_input);
                             self.tx_ui
                                 .send(UiToThread::SerialInput(self.text_serial_input.take()))
                                 .unwrap();
