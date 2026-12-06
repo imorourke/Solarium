@@ -3,6 +3,7 @@ use crate::{
     device::{DeviceAction, DeviceType},
     memory::{MemorySegment, MemorySegmentError},
 };
+use alloc::boxed::Box;
 use circ_buff::CircularBufferDyn;
 use core::cell::RefCell;
 
@@ -14,6 +15,7 @@ pub struct SerialInputOutputDevice {
     interrupt_char: u8,
     interrupt_num: u8,
     interrupt_triggered: bool,
+    clear_terminal: Option<Box<dyn Fn()>>,
 }
 
 /// Defines constant values for the memory address offsets
@@ -27,6 +29,7 @@ impl SerialInputOutputDevice {
     const OFFSET_INPUT_RESET_OUT: u32 = 9;
     const OFFSET_INTERRUPT_NUM: u32 = 10;
     const OFFSET_INTERRUPT_CHAR: u32 = 11;
+    const OFFSET_CLEAR_TERM: u32 = 12;
 
     /// Constructs a new serial device
     pub fn new(buffer_size: usize) -> SerialInputOutputDevice {
@@ -37,7 +40,12 @@ impl SerialInputOutputDevice {
             interrupt_char: 0,
             interrupt_num: 0,
             interrupt_triggered: false,
+            clear_terminal: None,
         }
+    }
+
+    pub fn set_clear_func(&mut self, clear_func: Option<Box<dyn Fn()>>) {
+        self.clear_terminal = clear_func;
     }
 
     /// Determines if there is output in the queue
@@ -143,6 +151,12 @@ impl MemorySegment for SerialInputOutputDevice {
             }
             Self::OFFSET_INTERRUPT_CHAR => {
                 self.interrupt_char = data;
+                Ok(())
+            }
+            Self::OFFSET_CLEAR_TERM => {
+                if let Some(f) = &self.clear_terminal {
+                    f();
+                }
                 Ok(())
             }
             _ => Err(MemorySegmentError::InvalidMemoryWrite(offset, data)),
