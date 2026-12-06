@@ -382,8 +382,8 @@ jobs:
       - name: Upload bootloader image
         uses: actions/upload-artifact@v7
         with:
-          name: cbos/cb/bootloader.bin
-          path: bootloader.bin
+          name: bootloader.bin
+          path: cbos/cb/bootloader.bin
 
   release:
     name: Publish release
