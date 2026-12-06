@@ -15,8 +15,11 @@ pub const START_ADDR: u32 = 0x2000;
 /// The stack location for kernel programs
 pub const STACK_ADDR: u32 = 0x1000;
 
-/// Overall memory size for the computer
-pub const MEMORY_SIZE: u32 = 0x200000;
+/// Overall top of the R/W memory for the computer
+pub const MEMORY_TOP: u32 = 0x200000;
+
+/// Defines the total read-write memory size
+pub const MEMORY_RW_SIZE: u32 = MEMORY_TOP - INIT_RO_LEN;
 
 /// Starting address for standard-sized devices
 pub const DEVICE_START_ADDR: u32 = 0xFFFFA000;

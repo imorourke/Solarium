@@ -198,7 +198,7 @@ impl JibComputer {
         self.cpu.memory_add_segment(
             INIT_RO_LEN,
             Rc::new(RefCell::new(ReadWriteSegment::new(
-                (jib_computer_defs::MEMORY_SIZE - INIT_RO_LEN) as usize,
+                (jib_computer_defs::MEMORY_TOP - INIT_RO_LEN) as usize,
             ))),
         )?;
 
