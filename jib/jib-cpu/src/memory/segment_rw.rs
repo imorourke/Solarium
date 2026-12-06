@@ -1,11 +1,11 @@
-use alloc::boxed::Box;
-use alloc::vec;
+use alloc::{vec, vec::Vec};
 
 use super::{MemorySegment, MemorySegmentError};
 
 /// Provides a read-write memory segment type
 pub struct ReadWriteSegment {
-    data: Box<[u8]>,
+    data: Vec<u8>,
+    reset_values: Option<Vec<u8>>,
 }
 
 impl ReadWriteSegment {
@@ -13,7 +13,16 @@ impl ReadWriteSegment {
     pub fn new(size: usize) -> Self {
         // Create the memory segment
         Self {
-            data: vec![0; size].into(),
+            data: vec![0; size],
+            reset_values: None,
+        }
+    }
+
+    pub fn new_default(size: usize, vals: Vec<u8>) -> Self {
+        // Create the memory segment
+        Self {
+            data: vec![0; size],
+            reset_values: Some(vals),
         }
     }
 }
@@ -54,6 +63,13 @@ impl MemorySegment for ReadWriteSegment {
     fn reset(&mut self) {
         // Reset all data values to 0 if not read only
         self.data.fill(0);
+
+        // If there is a reset location, copy that over
+        if let Some(init_vals) = self.reset_values.as_ref() {
+            for (dst, src) in self.data.iter_mut().zip(init_vals) {
+                *dst = *src;
+            }
+        }
     }
 
     /// Provides the length of the memory segment
