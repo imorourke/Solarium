@@ -739,6 +739,7 @@ version = "0.13.0"
 dependencies = [
  "cblang",
  "clap",
+ "clap-num",
  "jib-asm",
  "jib-computer-defs",
 ]
@@ -870,6 +871,15 @@ checksum = "50066ca966813ca8957ee15361752f19424a8ff620dbe9c8993d9f99d99b04b3"
 dependencies = [
  "clap_builder",
  "clap_derive",
+]
+
+[[package]]
+name = "clap-num"
+version = "1.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "822c4000301ac390e65995c62207501e3ef800a1fc441df913a5e8e4dc374816"
+dependencies = [
+ "num-traits",
 ]
 
 [[package]]

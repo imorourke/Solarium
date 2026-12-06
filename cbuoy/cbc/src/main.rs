@@ -28,6 +28,13 @@ struct CompilerArguments {
         help = "Creates a binary file with the generated machine code"
     )]
     output_binary: Option<PathBuf>,
+    /// Provides the name of the generated binary file
+    #[arg(
+        short = 'r',
+        long = "output-raw",
+        help = "Creates a binary file with the generated machine code with no application image"
+    )]
+    output_raw: Option<PathBuf>,
     /// If true, will use as a kernel program instead of an application, using the global
     /// kernel offset
     #[arg(
@@ -41,7 +48,8 @@ struct CompilerArguments {
         short = 'K',
         long = "kernel-start-loc",
         default_value_t = jib_computer_defs::START_ADDR,
-        help="Initial program location when generating in kernel mode"
+        help="Initial program location when generating in kernel mode",
+        value_parser=clap_num::maybe_hex::<u32>
     )]
     kernel_start_offset: u32,
     /// The stack location for a kernel program
@@ -316,6 +324,17 @@ fn main() -> std::process::ExitCode {
     if let Some(out) = args.output_binary {
         match std::fs::File::create(out) {
             Ok(mut f) => f.write_all(&result.binary).unwrap(),
+            Err(e) => {
+                eprintln!("{e}");
+                return std::process::ExitCode::FAILURE;
+            }
+        }
+    }
+
+    // Output the binary if requested
+    if let Some(out) = args.output_raw {
+        match std::fs::File::create(out) {
+            Ok(mut f) => f.write_all(&result.asm.bytes).unwrap(),
             Err(e) => {
                 eprintln!("{e}");
                 return std::process::ExitCode::FAILURE;

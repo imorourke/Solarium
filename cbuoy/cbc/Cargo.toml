@@ -11,3 +11,4 @@ cblang = { path = "../cblang", version = "*", features = ["cbfs"] }
 jib-asm.workspace = true
 jib-computer-defs.workspace = true
 clap.workspace = true
+clap-num = "1.2"
