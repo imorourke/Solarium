@@ -72,6 +72,10 @@ impl JibComputer {
         Ok(s)
     }
 
+    pub fn set_terminal_clear_func(&mut self, func: Option<Box<dyn Fn()>>) {
+        self.dev_serial_io.borrow_mut().set_clear_func(func);
+    }
+
     pub fn get_pram_settings(&self) -> ComputerPram {
         *self.dev_pram.borrow()
     }

@@ -24,6 +24,8 @@ impl CpuState {
     pub const THREAD_LOOP_MS: u64 = 25;
 
     pub fn new(rx: Receiver<UiToThread>, tx: Sender<ThreadToUi>) -> Result<Self, ComputerError> {
+        let tx_copy = tx.clone();
+
         let mut s = Self {
             running_prev: false,
             settings_prev: None,
@@ -38,6 +40,10 @@ impl CpuState {
             rx,
             tx,
         };
+
+        s.computer.set_terminal_clear_func(Some(Box::new(move || {
+            tx_copy.send(ThreadToUi::ClearTerminal).unwrap()
+        })));
 
         s.computer.set_disk_filesystem(get_os_image()?)?;
         s.computer.use_bootloader(true)?;

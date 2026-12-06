@@ -33,4 +33,5 @@ pub enum ThreadToUi {
     CpuRunning(bool),
     BootloaderState(bool),
     PramSettings(ComputerPram),
+    ClearTerminal,
 }

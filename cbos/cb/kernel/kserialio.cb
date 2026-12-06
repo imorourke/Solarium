@@ -14,6 +14,7 @@ struct k_serial_control_t {
     reset_output: u8;
     interrupt_num: u8;
     interrupt_char: u8;
+    clear_terminal: u8;
 }
 
 global SERIAL_DEV: *k_serial_control_t = 0;

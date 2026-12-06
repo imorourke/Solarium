@@ -254,6 +254,9 @@ impl VisualJib {
                 ThreadToUi::ProcessorReset => {
                     self.log_serial.clear();
                 }
+                ThreadToUi::ClearTerminal => {
+                    self.log_serial.clear();
+                }
                 ThreadToUi::RegisterState(regs) => {
                     self.registers = *regs;
                 }

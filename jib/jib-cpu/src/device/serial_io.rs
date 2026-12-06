@@ -154,7 +154,9 @@ impl MemorySegment for SerialInputOutputDevice {
                 Ok(())
             }
             Self::OFFSET_CLEAR_TERM => {
-                if let Some(f) = &self.clear_terminal {
+                if data != 0
+                    && let Some(f) = &self.clear_terminal
+                {
                     f();
                 }
                 Ok(())
