@@ -371,7 +371,7 @@ jobs:
       - name: Generate bootloader binary
         working-directory: cbos/cb
         run:
-          cargo run -p cbc -- -t -k -K 0xFFFF0000 -I. bootloader.cb -o bootloader.bin
+          cargo run -p cbc -- -t -k -K 0xFFFF0000 -I. bootloader.cb -r bootloader.bin
 
       - name: Upload hard disk image
         uses: actions/upload-artifact@v7
