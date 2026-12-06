@@ -210,8 +210,9 @@ impl JibComputer {
 
         self.cpu.memory_add_segment(
             jib_computer_defs::BOOTLOADER_START_ADDR,
-            Rc::new(RefCell::new(ReadWriteSegment::new(
+            Rc::new(RefCell::new(ReadWriteSegment::new_reset(
                 Self::BOOTLOADER_BIN.len(),
+                Self::BOOTLOADER_BIN.into(),
             ))),
         )?;
 
@@ -245,12 +246,6 @@ impl JibComputer {
         }
 
         self.cpu.reset(ResetType::Hard)?;
-
-        // Include bootloader
-        self.cpu.memory_set_range(
-            jib_computer_defs::BOOTLOADER_START_ADDR,
-            Self::BOOTLOADER_BIN,
-        )?;
 
         if !self.bootloader
             && let Some(code) = input_code

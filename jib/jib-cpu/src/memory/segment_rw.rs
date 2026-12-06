@@ -18,7 +18,7 @@ impl ReadWriteSegment {
         }
     }
 
-    pub fn new_default(size: usize, vals: Vec<u8>) -> Self {
+    pub fn new_reset(size: usize, vals: Vec<u8>) -> Self {
         // Create the memory segment
         Self {
             data: vec![0; size],
