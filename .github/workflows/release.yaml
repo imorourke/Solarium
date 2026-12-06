@@ -368,11 +368,22 @@ jobs:
       - name: Generate hard disk image
         run: cargo run -p jib-term -- -n -e hd.cbfs
 
+      - name: Generate bootloader binary
+        working-directory: cbos/cb
+        run:
+          cargo run -p cbc -- -t -k -K 0xFFFF0000 -I. bootloader.cb -o bootloader.bin
+
       - name: Upload hard disk image
         uses: actions/upload-artifact@v7
         with:
           name: hd.cbfs
           path: hd.cbfs
+
+      - name: Upload bootloader image
+        uses: actions/upload-artifact@v7
+        with:
+          name: cbos/cb/bootloader.bin
+          path: bootloader.bin
 
   release:
     name: Publish release
