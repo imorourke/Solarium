@@ -203,7 +203,7 @@ jobs:
 
       - name: Install macFUSE
         run: |
-          /usr/bin/curl -L https://github.com/macfuse/macfuse/releases/download/macfuse-5.3.3/macfuse-5.3.3.dmg -o macfuse.dmg
+          /usr/bin/curl -L https://github.com/macfuse/macfuse/releases/download/macfuse-5.5.0/macfuse-5.5.0.dmg -o macfuse.dmg
           diskutil image attach macfuse.dmg
           sudo /usr/sbin/installer -pkg "/Volumes/macFUSE/Install macFUSE.pkg" -target /
           diskutil unmount /Volumes/macFUSE
