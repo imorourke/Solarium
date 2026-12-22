@@ -15,8 +15,8 @@ class ProgramArguments(argparse.Namespace):
         super().__init__()
         self.version_str: str
         self.run_test: bool = True
-        self.tag: bool = True
-        self.online_update: bool = False
+        self.tag: bool = False
+        self.online_update: bool = True
 
 
 def run_cmd(args: list[str], cwd: os.PathLike | None = None):
@@ -55,10 +55,10 @@ def main():
     )
     _ = p.add_argument(
         "-o",
-        "--online",
+        "--offline",
         dest="online_update",
-        action="store_true",
-        help="Runs an online update",
+        action="store_false",
+        help="Runs an offline update",
     )
 
     nsp = ProgramArguments()
